@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Formlite app (the Docker image you self host) are documented
+All notable changes to the Mailforms app (the Docker image you self host) are documented
 in this file. Changes that only touch the marketing site (formlite.org) are not listed.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
@@ -39,7 +39,7 @@ First public release, launched on Product Hunt.
 
 ### Added
 
-- Form endpoints: point any HTML form at Formlite, no JavaScript SDK required.
+- Form endpoints: point any HTML form at Mailforms, no JavaScript SDK required.
 - Email notifications via Mailgun, with a customizable message per form.
 - Auto-reply to whoever fills in the form, in plain text or HTML.
 - HMAC-signed webhooks.

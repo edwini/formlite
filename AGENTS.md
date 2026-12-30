@@ -21,7 +21,7 @@ tokens, layouts, the sitemap and redirects live) are in the rest of this file.
 | [`zeromega-tracking`](./.claude/skills/zeromega-tracking/SKILL.md) | Google Ads conversion tracking (and GA4, when the site has it) without Google Tag Manager — walkerOS with the gtag destination, Google Consent Mode v2 (advanced) driven by a cookie banner, and enhanced conversions from form data. Covers the banner (orestbida/cookieconsent by default; iubenda, Cookiebot, CookieYes, Usercentrics, OneTrust/CookiePro, CookieFirst), the privacy/cookie page, tests and verification in production. Use when replacing GTM, adding or changing a conversion, a cookie banner/CMP or consent handling, or when conversions or consent don't show up in Google Ads or Tag Assistant. |
 <!-- zeromega:skills:end -->
 
-## Formlite project notes
+## Mailforms project notes
 
 The repo builds two things from one SvelteKit codebase, chosen by `DEPLOY_TARGET` in `vite.config.js`: the **app** (`src/routes-app/`, adapter-node, SQLite) and the **marketing site** (`src/routes-marketing/`, adapter-static, fully prerendered, no client JS, built locally only; Docker builds the app).
 

@@ -16,7 +16,7 @@
 </script>
 
 <svelte:head>
-	<title>New form — Formlite</title>
+	<title>New form — Mailforms</title>
 </svelte:head>
 
 <div class="mx-auto grid max-w-[640px] grid-cols-[minmax(0,1fr)] gap-8">

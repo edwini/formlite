@@ -30,7 +30,7 @@
 </script>
 
 <svelte:head>
-	<title>Workspace invite — Formlite</title>
+	<title>Workspace invite — Mailforms</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -85,7 +85,7 @@
 					{loggingOut ? 'Logging out…' : 'Log out'}
 				</button>
 			{:else if data.hasAccount}
-				<p class="m-0">There's already a Formlite account for {data.email}. Log in to accept the invite.</p>
+				<p class="m-0">There's already a Mailforms account for {data.email}. Log in to accept the invite.</p>
 				<a href={data.loginUrl} class="fl-btn fl-btn--primary fl-btn--block">
 					Log in
 					<Icon name="arrow-right" />
@@ -119,7 +119,7 @@
 							<Icon name="key" />
 							Join with {data.ssoLabel}
 						</button>
-						<span class="fl-help">With {data.ssoLabel} you log in using {data.email}, without a Formlite password.</span>
+						<span class="fl-help">With {data.ssoLabel} you log in using {data.email}, without a Mailforms password.</span>
 					{/if}
 				</form>
 			{/if}

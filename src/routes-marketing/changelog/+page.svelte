@@ -6,9 +6,9 @@
 	const releases = parseChangelog(changelogMarkdown);
 
 	export const metadata: PageMetadata = {
-		title: 'Changelog · Formlite',
+		title: 'Changelog · Mailforms',
 		description:
-			'Every Formlite release: new features, fixes and security updates for the self hosted form backend.',
+			'Every Mailforms release: new features, fixes and security updates for the self hosted form backend.',
 		// The page changes when a release is added.
 		updated: releases[0]?.date ?? '2026-11-29'
 	};
@@ -47,7 +47,7 @@
 	<SectionHead
 		level="h1"
 		eyebrow="Changelog"
-		title="What's new in Formlite"
+		title="What's new in Mailforms"
 		subhead="New features, fixes and security updates, release by release. Upgrading is a matter of pulling the new image unless a release says otherwise."
 	/>
 

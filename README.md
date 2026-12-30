@@ -1,6 +1,6 @@
-<img src=".github/cover.png" alt="Formlite — The form backend you actually own." width="100%">
+<img src=".github/cover.png" alt="Mailforms — The form backend you actually own." width="100%">
 
-# Formlite
+# Mailforms
 
 A self-hosted Formspree alternative - multi-tenant form backend with email notifications and webhooks.
 
@@ -31,7 +31,7 @@ Configure one email transport. **SMTP is preferred** when both are set.
 | `SMTP_SECURE` | Use implicit TLS (`true` for port 465, `false` for STARTTLS like 587) | `true` |
 | `SMTP_USER` | SMTP username | `contacto@yourdomain.com` |
 | `SMTP_PASSWORD` | SMTP password | `your-password` |
-| `SMTP_FROM` | Sender address, optionally with a display name | `"Formlite <no-reply@yourdomain.com>"` |
+| `SMTP_FROM` | Sender address, optionally with a display name | `"Mailforms <no-reply@yourdomain.com>"` |
 
 #### Mailgun alternative
 
@@ -98,11 +98,11 @@ The invite email contains a link that works once, for 7 days. The link is also s
 
 Opening the link:
 
-- with no Formlite account, the person creates one with the invited email: a password, or "Join with …" when single sign-on is set up;
+- with no Mailforms account, the person creates one with the invited email: a password, or "Join with …" when single sign-on is set up;
 - with an account, they log in and accept;
 - logged in as someone else, they're asked to log out first. The email must match, so a forwarded link can't be used by another account.
 
-Invites are the only way to add people to a Formlite server after setup. Forms created by a member stay in the workspace if that member leaves or is removed.
+Invites are the only way to add people to a Mailforms server after setup. Forms created by a member stay in the workspace if that member leaves or is removed.
 
 ### Rate limiting behind a reverse proxy
 
@@ -112,7 +112,7 @@ Behind Cloudflare, set `ADDRESS_HEADER=CF-Connecting-IP`, and only accept traffi
 
 ### Multi-domain login
 
-If you serve Formlite from more than one hostname (e.g. while migrating from an old domain), set `TRUSTED_ORIGINS` to the full comma-separated list of accepted origins:
+If you serve Mailforms from more than one hostname (e.g. while migrating from an old domain), set `TRUSTED_ORIGINS` to the full comma-separated list of accepted origins:
 
 ```bash
 TRUSTED_ORIGINS=https://old-domain.com,https://new-domain.com
@@ -122,20 +122,20 @@ Each domain has its own session cookie, so users log in independently on each. W
 
 ### Single sign-on (OpenID Connect)
 
-Formlite can log users in through any OpenID Connect provider (Authentik, Keycloak, Pocket ID, Zitadel, …). Password login keeps working alongside it.
+Mailforms can log users in through any OpenID Connect provider (Authentik, Keycloak, Pocket ID, Zitadel, …). Password login keeps working alongside it.
 
-1. Register Formlite as a client in your provider with this redirect URI:
+1. Register Mailforms as a client in your provider with this redirect URI:
    `<ORIGIN>/api/auth/callback/oidc` (for example `https://forms.example.com/api/auth/callback/oidc`).
-   Formlite uses the authorization code flow with PKCE and asks for the `openid email profile` scopes.
+   Mailforms uses the authorization code flow with PKCE and asks for the `openid email profile` scopes.
    Also register the post-logout redirect URI `<ORIGIN>/auth/login`.
 2. Set `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` (if your client has one) and optionally `OIDC_PROVIDER_NAME` and `OIDC_ACCOUNT_URL`.
 3. Restart. The login page shows a "Continue with …" button.
 
-SSO never creates accounts on its own. A user can log in with SSO only if a Formlite account with the same email already exists (created at setup or from a [workspace invite](#workspace-members-and-invites)), and the provider must report that email as verified (`email_verified`). The first SSO login links the provider identity to that account.
+SSO never creates accounts on its own. A user can log in with SSO only if a Mailforms account with the same email already exists (created at setup or from a [workspace invite](#workspace-members-and-invites)), and the provider must report that email as verified (`email_verified`). The first SSO login links the provider identity to that account.
 
 To allow only single sign-on, set `PASSWORD_LOGIN=false`: the password form disappears and the password login endpoint is turned off. Log in once with SSO before turning it on, to check that your account links. If the provider is down, remove the variable and restart to log in with your password again.
 
-Logging out of a session opened with SSO also ends the session at the provider (RP-initiated logout with `id_token_hint`), then returns to the Formlite login page. Sessions opened with a password log out of Formlite only.
+Logging out of a session opened with SSO also ends the session at the provider (RP-initiated logout with `id_token_hint`), then returns to the Mailforms login page. Sessions opened with a password log out of Mailforms only.
 
 ## Development
 
@@ -206,7 +206,7 @@ docker run -d \
 
 ### Using Docker Compose
 
-The easiest way to run Formlite is with Docker Compose:
+The easiest way to run Mailforms is with Docker Compose:
 
 ```bash
 # Edit docker-compose.yml to set your environment variables
@@ -248,7 +248,7 @@ volumes:
 
 ## Data Persistence
 
-Formlite uses SQLite for data storage. The database file is stored at the path specified by `DATABASE_PATH`. The Docker image sets it to `/data/freeform.db` and declares `/data` as a volume; when running from source the default is `./data/freeform.db`.
+Mailforms uses SQLite for data storage. The database file is stored at the path specified by `DATABASE_PATH`. The Docker image sets it to `/data/freeform.db` and declares `/data` as a volume; when running from source the default is `./data/freeform.db`.
 
 ### Volume Mount
 

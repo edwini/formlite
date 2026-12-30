@@ -1,13 +1,13 @@
 // Facts about the marketing site, defined once and reused by the layout, the SEO tags and the sitemap.
 
 export const site = {
-	name: 'Formlite',
+	name: 'Mailforms',
 	url: 'https://www.formlite.org',
-	tagline: 'Formlite. The form backend you actually own.',
+	tagline: 'Mailforms. The form backend you actually own.',
 	language: 'en',
 	locale: 'en_US',
 	repoUrl: 'https://github.com/megabudino/formlite',
-	ogImage: { path: '/og-image.png', width: 1200, height: 630, alt: 'Formlite marketing preview' },
+	ogImage: { path: '/og-image.png', width: 1200, height: 630, alt: 'Mailforms marketing preview' },
 	author: { name: 'Davide Ruggeri', url: 'https://www.zeromega.it/en' },
 	publisher: { name: 'Zeromega', url: 'https://www.zeromega.it/en' }
 } as const;

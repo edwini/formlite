@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The Formlite mark: mint tile, three forest bars (fields) and a dot (submit).
+	// The Mailforms mark: mint tile, three forest bars (fields) and a dot (submit).
 	// Fixed brand colours, identical on light and dark grounds.
 	let { size = 32, class: className = '' }: { size?: number; class?: string } = $props();
 </script>

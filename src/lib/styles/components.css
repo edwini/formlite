@@ -1,4 +1,4 @@
-/* Formlite v2 components. Plain CSS, class prefix fl-. Every value reads a token; themes switch through [data-theme]. */
+/* Mailforms v2 components. Plain CSS, class prefix fl-. Every value reads a token; themes switch through [data-theme]. */
 
 :root { --fl-ease: cubic-bezier(0.2, 0.8, 0.2, 1); --fl-fast: 140ms; }
 

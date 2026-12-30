@@ -30,7 +30,7 @@
 </script>
 
 <svelte:head>
-	<title>Organize your forms — Formlite</title>
+	<title>Organize your forms — Mailforms</title>
 </svelte:head>
 
 <div class="mx-auto grid max-w-[760px] grid-cols-[minmax(0,1fr)] gap-6">

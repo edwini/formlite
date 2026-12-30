@@ -23,7 +23,7 @@
 					<circle cx="74" cy="88" r="8" />
 				</g>
 			</svg>
-			Formlite
+			Mailforms
 		</div>
 
 		<!-- The mark's bars, blown up as decoration -->

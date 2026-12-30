@@ -3,7 +3,7 @@ import { auth } from '#lib/auth';
 import db from '#lib/db';
 import { getEndSessionEndpoint, getSsoConfig } from '#lib/server/sso';
 
-// Logs out of Formlite. If the session came from single sign-on, the response also
+// Logs out of Mailforms. If the session came from single sign-on, the response also
 // carries the provider's logout URL, so the browser ends the session there too.
 export const POST: RequestHandler = async ({ request, locals, url }) => {
 	let idToken: string | null = null;

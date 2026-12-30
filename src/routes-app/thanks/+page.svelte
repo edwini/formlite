@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>Thank you — Formlite</title>
+	<title>Thank you — Mailforms</title>
 </svelte:head>
 
 <!-- Shown to people who submit a form without a redirect URL, so it stays neutral and brief. -->

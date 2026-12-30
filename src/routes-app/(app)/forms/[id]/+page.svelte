@@ -250,7 +250,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.form.name} — Formlite</title>
+	<title>{data.form.name} — Mailforms</title>
 </svelte:head>
 
 {#if data.workspace}

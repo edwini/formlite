@@ -43,7 +43,7 @@
 </script>
 
 <svelte:head>
-	<title>Dashboard — Formlite</title>
+	<title>Dashboard — Mailforms</title>
 </svelte:head>
 
 <div class="grid grid-cols-[minmax(0,1fr)] gap-8">

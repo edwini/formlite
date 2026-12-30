@@ -96,7 +96,7 @@ export function snippetFor(lang: SnippetLang, url: string): string {
 
 export function aiPrompt(url: string): string {
 	const fence = '```';
-	return `I have created a Formlite form (Formlite is a self-hosted form backend) with this endpoint:
+	return `I have created a Mailforms form (Mailforms is a self-hosted form backend) with this endpoint:
 ${url}
 
 Please connect a form on my website to it. Below is how the endpoint behaves, followed by three integration options: Basic HTML, JavaScript (fetch) and React. Pick the option that best matches my website and hosting, and tailor the form fields to my needs.

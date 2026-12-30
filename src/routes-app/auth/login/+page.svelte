@@ -9,13 +9,13 @@
 	// Errors the SSO callback sends back as ?error=...
 	const SSO_ERRORS: Record<string, string> = {
 		signup_disabled:
-			'There is no Formlite account for this email. Ask a workspace owner or admin to invite you.',
+			'There is no Mailforms account for this email. Ask a workspace owner or admin to invite you.',
 		account_not_linked:
 			'Your identity provider did not confirm this email address, so it could not be linked to your account.',
 		email_is_missing: 'Your identity provider did not share an email address.',
 		access_denied: 'Sign-in was cancelled.',
 		oauth_code_verification_failed:
-			'The identity provider rejected Formlite. Check the client ID, secret and OIDC_TOKEN_AUTH_METHOD.'
+			'The identity provider rejected Mailforms. Check the client ID, secret and OIDC_TOKEN_AUTH_METHOD.'
 	};
 
 	// Where to go after logging in: only paths on this site (never another origin, e.g. "//evil.com").
@@ -86,10 +86,10 @@
 </script>
 
 <svelte:head>
-	<title>Log in — Formlite</title>
+	<title>Log in — Mailforms</title>
 </svelte:head>
 
-<AuthShell kicker="Formlite" title="Welcome back">
+<AuthShell kicker="Mailforms" title="Welcome back">
 	<p class="fl-muted mt-1.5">Log in to see your forms and submissions.</p>
 
 	<div class="mt-8 grid gap-5">

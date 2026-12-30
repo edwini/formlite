@@ -34,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<title>Members · {data.workspace.name} — Formlite</title>
+	<title>Members · {data.workspace.name} — Mailforms</title>
 </svelte:head>
 
 <WorkspaceShell workspace={data.workspace} forms={data.forms} active="members">

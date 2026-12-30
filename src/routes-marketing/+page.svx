@@ -2,9 +2,9 @@
 	import type { PageMetadata } from '#lib/site';
 
 	export const metadata: PageMetadata = {
-		title: 'Formlite. The form backend you actually own.',
+		title: 'Mailforms. The form backend you actually own.',
 		description:
-			'Formlite is the open source, self hosted alternative to Formspree. Point your HTML form at an endpoint, receive submissions by email and webhook, auto-reply to every lead, own your data.',
+			'Mailforms is the open source, self hosted alternative to Formspree. Point your HTML form at an endpoint, receive submissions by email and webhook, auto-reply to every lead, own your data.',
 		updated: '2026-11-29'
 	};
 </script>
@@ -66,7 +66,7 @@
 	subhead="See what's coming in, read each message in full and clear out the spam. Traffic, busiest forms and peak hours sit one click away."
 	hero={{
 		src: '/screenshots/formlite-overview-light.webp',
-		alt: 'Formlite workspace overview: submissions and blocked spam over the last 7 days, submissions per form and a heatmap of when people write',
+		alt: 'Mailforms workspace overview: submissions and blocked spam over the last 7 days, submissions per form and a heatmap of when people write',
 		width: 2880,
 		height: 1812,
 		label: 'forms.your-domain.com',
@@ -75,7 +75,7 @@
 	rows={[
 		{
 			src: '/screenshots/formlite-inbox-light.webp',
-			alt: 'Formlite form inbox with a list of submissions and the selected message open on the right',
+			alt: 'Mailforms form inbox with a list of submissions and the selected message open on the right',
 			width: 2880,
 			height: 1800,
 			mobile: { src: '/screenshots/formlite-inbox-mobile.webp', width: 1170, height: 2080 },
@@ -84,7 +84,7 @@
 		},
 		{
 			src: '/screenshots/formlite-autoreply-light.webp',
-			alt: 'Formlite auto-reply editor: an HTML email with a download button on the left and its live preview, addressed to the latest lead, on the right',
+			alt: 'Mailforms auto-reply editor: an HTML email with a download button on the left and its live preview, addressed to the latest lead, on the right',
 			width: 2880,
 			height: 1800,
 			mobile: { src: '/screenshots/formlite-autoreply-mobile.webp', width: 1170, height: 2079 },
@@ -93,7 +93,7 @@
 		},
 		{
 			src: '/screenshots/formlite-dashboard-light.webp',
-			alt: 'Formlite dashboard with three workspaces and a 30-day sparkline of submissions for each',
+			alt: 'Mailforms dashboard with three workspaces and a 30-day sparkline of submissions for each',
 			width: 2240,
 			height: 1000,
 			mobile: { src: '/screenshots/formlite-dashboard-mobile.webp', width: 1170, height: 2080 },
@@ -125,12 +125,12 @@
 />
 
 <Bridge
-	quote="Self hosting a form endpoint shouldn't take a weekend. With Formlite it takes ten minutes."
+	quote="Self hosting a form endpoint shouldn't take a weekend. With Mailforms it takes ten minutes."
 />
 
 <CoreOffer
 	title="A form endpoint you drop into your HTML. On your server. For free."
-	body="Formlite is a small, fast, multi tenant form backend you self host in a single Docker container. Create a form, point your form action at it, and submissions land in your inbox and your webhooks. Signed. Spam filtered. Stored in your own SQLite database."
+	body="Mailforms is a small, fast, multi tenant form backend you self host in a single Docker container. Create a form, point your form action at it, and submissions land in your inbox and your webhooks. Signed. Spam filtered. Stored in your own SQLite database."
 	features={[
 		{ icon: 'mail', label: 'Email notifications you can rewrite' },
 		{ icon: 'send', label: 'Auto-reply to every lead, in text or HTML' },
