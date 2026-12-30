@@ -24,6 +24,9 @@ RUN pnpm prune --prod
 # --- App runtime: node + SQLite ---
 FROM node:22-slim AS app
 
+# curl is used by Docker/Coolify healthchecks against /health
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 RUN groupadd --gid 1001 nodejs && \
