@@ -1,6 +1,6 @@
-import { escapeHtml } from '$lib/email-template';
-import type { EmailMessage } from '$lib/email';
-import { ROLE_LABELS, type AssignableRole } from '$lib/roles';
+import { escapeHtml } from '#lib/email-template';
+import type { EmailMessage } from '#lib/email';
+import { ROLE_LABELS, type AssignableRole } from '#lib/roles';
 import { INVITE_TTL_DAYS } from './members';
 
 export interface InviteEmailInput {

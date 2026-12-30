@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
-	import { aiPrompt, highlight, snippetFor, type SnippetLang } from '$lib/integration';
+	import { aiPrompt, highlight, snippetFor, type SnippetLang } from '#lib/integration';
 
 	// Everything needed to connect a site to a form: the endpoint, a prompt for AI assistants
 	// and copy-ready code examples.

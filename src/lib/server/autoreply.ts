@@ -1,6 +1,6 @@
-import db from '$lib/db';
-import { sendEmail } from '$lib/email';
-import { renderEmail, type TemplateContext } from '$lib/email-template';
+import db from '#lib/db';
+import { sendEmail } from '#lib/email';
+import { renderEmail, type TemplateContext } from '#lib/email-template';
 import { consumeRateLimit } from './rate-limit';
 
 // What happened to the auto-reply of a submission. NULL: auto-reply was off.

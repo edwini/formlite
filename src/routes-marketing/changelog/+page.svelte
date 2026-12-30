@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import changelogMarkdown from '../../../CHANGELOG.md?raw';
-	import { parseChangelog } from '$lib/changelog';
-	import type { PageMetadata } from '$lib/site';
+	import { parseChangelog } from '#lib/changelog';
+	import type { PageMetadata } from '#lib/site';
 
 	const releases = parseChangelog(changelogMarkdown);
 
@@ -15,8 +15,8 @@
 </script>
 
 <script lang="ts">
-	import { Seo, SectionHead } from '$lib/landing';
-	import { site, absoluteUrl } from '$lib/site';
+	import { Seo, SectionHead } from '#lib/landing';
+	import { site, absoluteUrl } from '#lib/site';
 
 	const webPageSchema = {
 		'@context': 'https://schema.org',

@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
-import db from '$lib/db';
-import { can, type Role } from '$lib/roles';
+import db from '#lib/db';
+import { can, type Role } from '#lib/roles';
 import { WORKSPACE_ROLE_SQL } from './access';
 
 interface Workspace {

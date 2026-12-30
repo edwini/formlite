@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { Icon } from '$lib/ui';
+	import { Icon } from '#lib/ui';
 	import EmailPreview from './EmailPreview.svelte';
 	import {
 		renderEmail,
@@ -11,7 +11,7 @@
 		MAX_BODY_LENGTH,
 		type BodyFormat,
 		type EmailDraft
-	} from '$lib/email-template';
+	} from '#lib/email-template';
 
 	let {
 		open = $bindable(false),

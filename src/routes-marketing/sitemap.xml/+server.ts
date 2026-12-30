@@ -1,4 +1,4 @@
-import { absoluteUrl, type PageMetadata } from '$lib/site';
+import { absoluteUrl, type PageMetadata } from '#lib/site';
 
 export const prerender = true;
 

@@ -3,13 +3,13 @@
   "private": true,
   "version": "1.1.0",
   "type": "module",
-  "packageManager": "npm@10.9.4",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
-    "node": ">=20",
-    "npm": ">=10"
+    "node": ">=22.17",
+    "pnpm": ">=12"
   },
   "scripts": {
-    "preinstall": "node -e \"const ua=(process.env.npm_config_user_agent||'').split('/')[0];if(ua&&ua!=='npm'){console.error('\\nThis project requires npm (detected: '+ua+'). Run: npm install\\n');process.exit(1);}\"",
+    "preinstall": "node -e \"const ua=(process.env.npm_config_user_agent||'').split('/')[0];if(ua&&ua!=='pnpm'){console.error('\\nThis project requires pnpm (detected: '+ua+'). Run: pnpm install\\n');process.exit(1);}\"",
     "dev": "DEPLOY_TARGET=app vite dev --configLoader native",
     "dev:marketing": "DEPLOY_TARGET=marketing vite dev --configLoader native",
     "build": "DEPLOY_TARGET=app vite build --configLoader native",
@@ -20,32 +20,36 @@
     "check": "DEPLOY_TARGET=app svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:marketing": "DEPLOY_TARGET=marketing svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "DEPLOY_TARGET=app svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "db:init": "npx tsx scripts/init-db.ts",
+    "db:init": "pnpm exec tsx scripts/init-db.ts",
     "test:migrations": "node --import tsx --test tests/migrations.test.ts",
     "test:spam": "node --import tsx --test tests/origin.test.ts tests/rate-limit.test.ts",
     "test:email": "node --import tsx --test tests/email-template.test.ts",
     "test:changelog": "node --import tsx --test tests/changelog.test.ts",
     "test:roles": "node --import tsx --test tests/roles.test.ts",
-    "test": "npm run test:migrations && npm run test:spam && npm run test:email && npm run test:changelog && npm run test:roles"
+    "test": "pnpm run test:migrations && pnpm run test:spam && pnpm run test:email && pnpm run test:changelog && pnpm run test:roles"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^7.0.0",
-    "@sveltejs/adapter-node": "^5.5.1",
-    "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.49.1",
-    "@sveltejs/vite-plugin-svelte": "^6.2.1",
-    "@tailwindcss/vite": "^4.3.0",
+    "@sveltejs/adapter-auto": "^10.0.0",
+    "@sveltejs/adapter-node": "^6.0.8",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/better-sqlite3": "^7.6.13",
-    "mdsvex": "^0.12.7",
-    "svelte": "^5.45.6",
-    "svelte-check": "^4.3.4",
-    "tailwindcss": "^4.3.0",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
-    "vite": "^7.2.6"
+    "mdsvex": "^0.12.8",
+    "svelte": "^5.64.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
   },
   "dependencies": {
-    "better-auth": "^1.4.15",
-    "better-sqlite3": "^12.6.2"
+    "better-auth": "^1.7.32",
+    "better-sqlite3": "^12.11.1",
+    "nodemailer": "^11.4.1"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
   }
 }

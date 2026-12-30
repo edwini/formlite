@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { site, absoluteUrl, type PageMetadata } from '$lib/site';
+	import { site, absoluteUrl, type PageMetadata } from '#lib/site';
 
 	type Props = {
 		metadata: PageMetadata;

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { chart } from '$lib/charts';
-	import { buildHeatmap, buildSeries, rangeLabel, type Overview } from '$lib/stats';
+	import { chart } from '#lib/charts';
+	import { buildHeatmap, buildSeries, rangeLabel, type Overview } from '#lib/stats';
 	import TrafficCard from './TrafficCard.svelte';
 	import ActivityTable from './ActivityTable.svelte';
 

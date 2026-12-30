@@ -1,5 +1,5 @@
-import db from '$lib/db';
-import type { Role } from '$lib/roles';
+import db from '#lib/db';
+import type { Role } from '#lib/roles';
 
 // Who can reach a workspace or a form. A workspace is reachable by its owner and its members;
 // a form by anyone who can reach its workspace. Forms not yet moved into a workspace (see

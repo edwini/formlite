@@ -1,15 +1,15 @@
 import Database from 'better-sqlite3';
-import { env } from '$env/dynamic/private';
+import { DATABASE_PATH as ENV_DATABASE_PATH } from '$app/env/private';
 import { mkdirSync, existsSync } from 'fs';
 import { dirname } from 'path';
-import { runMigrations } from '$lib/migrations';
-import { schema } from '$lib/schema';
+import { runMigrations } from '#lib/migrations';
+import { schema } from '#lib/schema';
 
 let _db: Database.Database | null = null;
 
 function getDb(): Database.Database {
 	if (!_db) {
-		const DATABASE_PATH = env.DATABASE_PATH || './data/freeform.db';
+		const DATABASE_PATH = ENV_DATABASE_PATH || './data/freeform.db';
 
 		const dbDir = dirname(DATABASE_PATH);
 		if (!existsSync(dbDir)) {

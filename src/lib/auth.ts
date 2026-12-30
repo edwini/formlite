@@ -1,8 +1,8 @@
 import { betterAuth, type BetterAuthOptions } from 'better-auth';
 import { genericOAuth } from 'better-auth/plugins';
-import { env } from '$env/dynamic/private';
-import { getDb } from '$lib/db';
-import { getProviderPicture, getSsoConfig, isPasswordLoginEnabled } from '$lib/server/sso';
+import { TRUSTED_ORIGINS, ORIGIN } from '$app/env/private';
+import { getDb } from '#lib/db';
+import { getProviderPicture, getSsoConfig, isPasswordLoginEnabled } from '#lib/server/sso';
 
 let _auth: ReturnType<typeof betterAuth> | null = null;
 
@@ -10,7 +10,7 @@ let _auth: ReturnType<typeof betterAuth> | null = null;
 // (https://example.com) or wildcard patterns (https://*.example.com).
 // ORIGIN is included as a fallback so the canonical domain is always trusted.
 function parseTrustedOrigins(): string[] {
-	const sources = [env.TRUSTED_ORIGINS, env.ORIGIN];
+	const sources = [TRUSTED_ORIGINS, ORIGIN];
 	const seen = new Set<string>();
 	for (const raw of sources) {
 		if (!raw) continue;
@@ -39,11 +39,14 @@ function getSsoPlugins(): NonNullable<BetterAuthOptions['plugins']> {
 					pkce: true,
 					// Invite only: SSO logs in existing users, it never creates new ones.
 					disableSignUp: true,
-					mapProfileToUser: (profile) => ({
-						name: profile.name || profile.preferred_username || profile.email,
-						// Linking to an existing account by email requires a verified email.
-						emailVerified: profile.email_verified === true
-					})
+					mapProfileToUser: (profile) => {
+						const name = profile.name ?? profile.preferred_username ?? profile.email;
+						return {
+							name: typeof name === 'string' && name.length > 0 ? name : undefined,
+							// Linking to an existing account by email requires a verified email.
+							emailVerified: profile.email_verified === true
+						};
+					}
 				}
 			]
 		})
@@ -72,7 +75,7 @@ function getAuthConfig(): BetterAuthOptions {
 					// take the profile picture from the provider.
 					after: async (session, ctx) => {
 						const sso = getSsoConfig();
-						if (!sso || !ctx?.path?.startsWith('/oauth2/callback')) return;
+						if (!sso || !ctx?.path?.startsWith('/callback/')) return;
 						const db = getDb();
 						const row = db
 							.prepare(

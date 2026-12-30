@@ -1,14 +1,14 @@
 <script lang="ts">
 	import type { PageData, ActionData } from './$types';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { enhance } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
-	import { Icon } from '$lib/ui';
-	import IntegrationGuide from '$lib/ui/IntegrationGuide.svelte';
-	import Inbox from '$lib/ui/Inbox.svelte';
-	import WorkspaceShell from '$lib/ui/WorkspaceShell.svelte';
-	import EmailTemplateDialog from '$lib/ui/EmailTemplateDialog.svelte';
-	import EmailPreview from '$lib/ui/EmailPreview.svelte';
+	import { Icon } from '#lib/ui';
+	import IntegrationGuide from '#lib/ui/IntegrationGuide.svelte';
+	import Inbox from '#lib/ui/Inbox.svelte';
+	import WorkspaceShell from '#lib/ui/WorkspaceShell.svelte';
+	import EmailTemplateDialog from '#lib/ui/EmailTemplateDialog.svelte';
+	import EmailPreview from '#lib/ui/EmailPreview.svelte';
 	import {
 		renderEmail,
 		DEFAULT_NOTIFY_SUBJECT,
@@ -16,8 +16,8 @@
 		SAMPLE_AUTOREPLY_SUBJECT,
 		SAMPLE_AUTOREPLY_BODY,
 		type EmailDraft
-	} from '$lib/email-template';
-	import { parseUtc } from '$lib/stats';
+	} from '#lib/email-template';
+	import { parseUtc } from '#lib/stats';
 
 	type FormActionData = ActionData & {
 		allowedDomainError?: string;
@@ -59,7 +59,7 @@
 	// Open the tab the URL points at, so pagination links land on the right list.
 	// A form that has never received anything opens on the integration guide.
 	function initialTab(): TabId {
-		const params = $page.url.searchParams;
+		const params = page.url.searchParams;
 		const tab = params.get('tab');
 		// Viewers have no Settings tab: links to it open the submissions instead.
 		if (tab === 'submissions' || tab === 'spam' || tab === 'integration') return tab;
@@ -69,7 +69,7 @@
 	}
 
 	function initialSection(): SettingsSection {
-		const params = $page.url.searchParams;
+		const params = page.url.searchParams;
 		const section = params.get('section');
 		if (section === 'general' || section === 'emails' || section === 'domains' || section === 'webhooks') {
 			return section;
@@ -105,7 +105,7 @@
 	let showDeleteConfirm = $state(false);
 	let deleteConfirmName = $state('');
 
-	const actionUrl = $derived(`${$page.url.origin}/s/${data.form.id}`);
+	const actionUrl = $derived(`${page.url.origin}/s/${data.form.id}`);
 
 	const emails = $derived(data.emails);
 	const notifyCustomized = $derived(emails.notifySubject !== '' || emails.notifyBody !== '');
@@ -221,7 +221,7 @@
 	function selectTab(id: TabId) {
 		activeTab = id;
 		// Keep the tab in the URL without a navigation, so a reload stays here.
-		// Start from the address bar, not $page.url, which can still point at the previous form mid-navigation.
+		// Start from the address bar, not page.url, which can still point at the previous form mid-navigation.
 		const url = new URL(location.href);
 		url.searchParams.set('tab', id);
 		if (id === 'settings') url.searchParams.set('section', settingsSection);

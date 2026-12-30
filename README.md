@@ -18,7 +18,22 @@ A self-hosted Formspree alternative - multi-tenant form backend with email notif
 
 ## Environment Variables
 
-### Required (for email notifications)
+### Email notifications
+
+Configure one email transport. **SMTP is preferred** when both are set.
+
+#### SMTP (recommended, works with Hostinger, Gmail, any SMTP server)
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `SMTP_HOST` | SMTP server host | `smtp.hostinger.com` |
+| `SMTP_PORT` | SMTP server port | `465` |
+| `SMTP_SECURE` | Use implicit TLS (`true` for port 465, `false` for STARTTLS like 587) | `true` |
+| `SMTP_USER` | SMTP username | `contacto@yourdomain.com` |
+| `SMTP_PASSWORD` | SMTP password | `your-password` |
+| `SMTP_FROM` | Sender address, optionally with a display name | `"Formlite <no-reply@yourdomain.com>"` |
+
+#### Mailgun alternative
 
 | Variable | Description | Example |
 |----------|-------------|---------|
@@ -26,13 +41,13 @@ A self-hosted Formspree alternative - multi-tenant form backend with email notif
 | `MAILGUN_DOMAIN` | Your Mailgun sending domain | `mg.yourdomain.com` |
 | `MAILGUN_FROM_EMAIL` | The "from" email address | `noreply@yourdomain.com` |
 
-> **Note:** In development mode (`NODE_ENV !== 'production'`), email notifications are logged to the console if Mailgun is not configured.
+> **Note:** In development mode (`NODE_ENV !== 'production'`), email notifications are logged to the console if neither SMTP nor Mailgun is configured.
 
 ### Optional
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `DATABASE_PATH` | Path to SQLite database file | `/data/freeform.db` |
+| `DATABASE_PATH` | Path to SQLite database file | `./data/freeform.db` (`/data/freeform.db` in Docker) |
 | `PORT` | Server port | `3000` |
 | `ORIGIN` | Canonical public URL (used by SvelteKit). Always trusted for login. | `http://localhost:3000` |
 | `TRUSTED_ORIGINS` | Additional origins allowed to log in (comma-separated). Supports wildcards like `https://*.example.com`. | _(none)_ |
@@ -62,7 +77,7 @@ Emails can be written as plain text or HTML, with placeholders:
 
 Values typed by visitors are always escaped, so they can't add markup to an HTML email. HTML emails also get a plain-text version for clients that don't show HTML. In plain-text emails, links you write become clickable.
 
-To limit abuse (someone entering another person's address), values typed by visitors are cut to one short line in auto-replies and are never turned into links, and each address receives at most `AUTOREPLY_LIMIT_PER_RECIPIENT` auto-replies per form per day. The counter is kept in memory, like the other rate limits. Auto-replies are sent from `MAILGUN_FROM_EMAIL`; you can set the sender name and the Reply-To address per form.
+To limit abuse (someone entering another person's address), values typed by visitors are cut to one short line in auto-replies and are never turned into links, and each address receives at most `AUTOREPLY_LIMIT_PER_RECIPIENT` auto-replies per form per day. The counter is kept in memory, like the other rate limits. Auto-replies are sent from `SMTP_FROM` (or `MAILGUN_FROM_EMAIL`); you can set the sender name and the Reply-To address per form.
 
 Each submission shows what happened to its auto-reply: sent, failed, skipped because of the daily limit, or not sent because there was no email address.
 
@@ -110,7 +125,7 @@ Each domain has its own session cookie, so users log in independently on each. W
 Formlite can log users in through any OpenID Connect provider (Authentik, Keycloak, Pocket ID, Zitadel, …). Password login keeps working alongside it.
 
 1. Register Formlite as a client in your provider with this redirect URI:
-   `<ORIGIN>/api/auth/oauth2/callback/oidc` (for example `https://forms.example.com/api/auth/oauth2/callback/oidc`).
+   `<ORIGIN>/api/auth/callback/oidc` (for example `https://forms.example.com/api/auth/callback/oidc`).
    Formlite uses the authorization code flow with PKCE and asks for the `openid email profile` scopes.
    Also register the post-logout redirect URI `<ORIGIN>/auth/login`.
 2. Set `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` (if your client has one) and optionally `OIDC_PROVIDER_NAME` and `OIDC_ACCOUNT_URL`.
@@ -124,22 +139,22 @@ Logging out of a session opened with SSO also ends the session at the provider (
 
 ## Development
 
-1. Install dependencies:
+1. Install dependencies (requires Node 22.17+ and [pnpm](https://pnpm.io)):
 
 ```bash
-npm install
+pnpm install
 ```
 
 2. Initialize the database:
 
 ```bash
-npm run db:init
+pnpm run db:init
 ```
 
 3. Start the development server:
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 4. On first visit with a fresh database, you'll be redirected to `/setup` to create the initial admin account. After setup, use `/auth/login` for access.
@@ -149,7 +164,7 @@ npm run dev
 Create a production build:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 The build outputs to `build/` with `build/index.js` as the entry point.
@@ -162,7 +177,7 @@ ORIGIN=https://yourdomain.com \
 MAILGUN_API_KEY=your-api-key \
 MAILGUN_DOMAIN=mg.yourdomain.com \
 MAILGUN_FROM_EMAIL=noreply@yourdomain.com \
-DATABASE_PATH=/data/freeform.db \
+DATABASE_PATH=./data/freeform.db \
 node build/index.js
 ```
 
@@ -233,7 +248,7 @@ volumes:
 
 ## Data Persistence
 
-Formlite uses SQLite for data storage. The database file is stored at the path specified by `DATABASE_PATH` (default: `/data/freeform.db`).
+Formlite uses SQLite for data storage. The database file is stored at the path specified by `DATABASE_PATH`. The Docker image sets it to `/data/freeform.db` and declares `/data` as a volume; when running from source the default is `./data/freeform.db`.
 
 ### Volume Mount
 
@@ -247,18 +262,20 @@ docker run -v /path/to/data:/data freeform
 docker run -v /path/to/data:/data -e DATABASE_PATH=/data/freeform.db freeform
 ```
 
+Without a mounted volume, Docker stores the database in an anonymous `/data` volume that survives restarts but is easy to lose when the container is removed; mount a named volume or host directory to keep it under your control.
+
 The database directory is automatically created if it doesn't exist.
 
 ## Releases and Changelog
 
 Every notable change is recorded in [`CHANGELOG.md`](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com) format, [Semantic Versioning](https://semver.org)). The same file is rendered on the marketing site at `/changelog`.
 
-The changelog is for people who self host the app: list only changes to the app image. Changes that only touch the marketing site (`src/routes-marketing/`, `src/lib/landing/`, the `marketing` Docker stage) don't get an entry and don't need a release.
+The changelog is for people who self host the app: list only changes to the app image. Changes that only touch the marketing site (`src/routes-marketing/`, `src/lib/landing/`) don't get an entry and don't need a release.
 
 While working, add entries under `## [Unreleased]`. To cut a release:
 
 1. Rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` and add a fresh empty `## [Unreleased]` above it. Update the compare links at the bottom.
-2. Set `"version"` in `package.json` (and `npm install` to sync the lockfile). `npm run test:changelog` checks the two match.
+2. Set `"version"` in `package.json` (and `pnpm install` to sync the lockfile). `pnpm run test:changelog` checks the two match.
 3. After merging to `main`, tag and publish:
 
    ```bash
@@ -270,63 +287,15 @@ Bump the **major** version when upgrading needs manual action, **minor** for new
 
 ## Marketing Site
 
-The marketing site (`src/routes-marketing/`) is a separate, fully prerendered static build. It has no database, no env vars, and shares the same repository as the app via the `DEPLOY_TARGET` switch in `svelte.config.js`.
+The marketing site (`src/routes-marketing/`) is a separate, fully prerendered static build. It has no database, no env vars, and shares the same repository as the app via the `DEPLOY_TARGET` switch in `vite.config.js`.
 
 ### Local build
 
 ```bash
-npm run build:marketing   # outputs static files to build/
-npm run preview:marketing # preview locally
-```
-
-### Docker
-
-The `Dockerfile` is multi-stage with two final targets:
-
-| Target | Runtime | Port | What it serves |
-|--------|---------|------|----------------|
-| `app` (default) | node + SQLite | 3000 | The full app |
-| `marketing` | nginx | 80 | Prerendered marketing site |
-
-Build the marketing image directly:
-
-```bash
-docker build --target marketing -t formlite-marketing .
-docker run -p 80:80 formlite-marketing
-```
-
-Or use the dedicated compose file:
-
-```bash
-PUBLIC_APP_URL=https://app.your-domain.com docker compose -f docker-compose.marketing.yml up -d
+pnpm run build:marketing   # outputs static files to build/
+pnpm run preview:marketing # preview locally
 ```
 
 ### Marketing CTAs → App
 
 The marketing page's CTAs ("Log in", "Get started", …) need to point at the running app. Set the **build-time** env var `PUBLIC_APP_URL` to the app's public URL (e.g. `https://app.your-domain.com`). If unset, the CTAs render as relative paths (only useful when marketing and app share a host).
-
-In Dokploy this is just a build arg / environment variable on the marketing application.
-
-### Deploying to Dokploy (or any compose-based PaaS)
-
-Create a **second application** in Dokploy pointed at the same git repo, and set:
-
-| Dokploy field | Value |
-|---------------|-------|
-| Application type | **Docker Compose** |
-| Compose file path | `docker-compose.marketing.yml` |
-| Environment variables | `PUBLIC_APP_URL=https://app.your-domain.com` |
-| Domain | e.g. `www.your-domain.com` |
-
-That's the only switch needed. The first application keeps using the default `docker-compose.yml` for the app.
-
-If you prefer the **Dockerfile** application type instead of Compose, set:
-
-| Dokploy field | Value |
-|---------------|-------|
-| Dockerfile path | `./Dockerfile` |
-| Build stage / target | `marketing` |
-| Build args | `PUBLIC_APP_URL=https://app.your-domain.com` |
-| Internal port | `80` |
-
-No runtime env vars are required (the site is static).

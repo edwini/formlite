@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Icon, Mark, type IconName } from '$lib/ui';
+	import { Icon, Mark, type IconName } from '#lib/ui';
 
 	type FooterLink = {
 		label: string;

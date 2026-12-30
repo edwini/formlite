@@ -1,4 +1,4 @@
-import { getSsoConfig, isPasswordLoginEnabled } from '$lib/server/sso';
+import { getSsoConfig, isPasswordLoginEnabled } from '#lib/server/sso';
 
 export const load = () => {
 	const sso = getSsoConfig();

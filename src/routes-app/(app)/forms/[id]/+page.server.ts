@@ -1,11 +1,11 @@
 import { error, redirect, fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
-import db from '$lib/db';
+import db from '#lib/db';
 import { randomUUID, randomBytes } from 'crypto';
-import { getWorkspace, listWorkspaceForms } from '$lib/server/workspaces';
-import { getFormAccess } from '$lib/server/access';
-import { can } from '$lib/roles';
-import { normalizeAllowedDomain as normalizeDomainEntry } from '$lib/server/origin';
+import { getWorkspace, listWorkspaceForms } from '#lib/server/workspaces';
+import { getFormAccess } from '#lib/server/access';
+import { can } from '#lib/roles';
+import { normalizeAllowedDomain as normalizeDomainEntry } from '#lib/server/origin';
 import {
 	DEFAULT_NOTIFY_SUBJECT,
 	DEFAULT_NOTIFY_BODY,
@@ -13,8 +13,8 @@ import {
 	MAX_BODY_LENGTH,
 	isBodyFormat,
 	type BodyFormat
-} from '$lib/email-template';
-import { env } from '$env/dynamic/private';
+} from '#lib/email-template';
+import { MAILGUN_FROM_EMAIL } from '$app/env/private';
 import {
 	findBackfillTargets,
 	backfillCounts,
@@ -24,7 +24,7 @@ import {
 	BACKFILL_MAX,
 	type AutoreplySettings,
 	type AutoreplyStatus
-} from '$lib/server/autoreply';
+} from '#lib/server/autoreply';
 
 interface Form {
 	id: string;
@@ -206,7 +206,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 			// People who filled in the form before and haven't had the auto-reply, per time window
 			backfill: autoreplyReady(form) ? backfillCounts(form.id) : [],
 			// Address only, for the From line of the previews
-			fromAddress: (env.MAILGUN_FROM_EMAIL ?? '').match(/<([^>]+)>/)?.[1] ?? env.MAILGUN_FROM_EMAIL ?? ''
+			fromAddress: (MAILGUN_FROM_EMAIL ?? '').match(/<([^>]+)>/)?.[1] ?? MAILGUN_FROM_EMAIL ?? ''
 		},
 		workspace: workspace
 			? { id: workspace.id, name: workspace.name, role: workspace.role }

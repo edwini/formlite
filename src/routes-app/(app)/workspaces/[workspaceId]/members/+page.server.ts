@@ -1,6 +1,6 @@
 import type { Actions, PageServerLoad } from './$types';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { getWorkspace, listWorkspaceForms } from '$lib/server/workspaces';
+import { getWorkspace, listWorkspaceForms } from '#lib/server/workspaces';
 import {
 	changeMemberRole,
 	createInvite,
@@ -9,10 +9,10 @@ import {
 	listPendingInvites,
 	removeMember,
 	revokeInvite
-} from '$lib/server/members';
-import { buildInviteEmail } from '$lib/server/invite-email';
-import { sendEmail } from '$lib/email';
-import { can, type AssignableRole } from '$lib/roles';
+} from '#lib/server/members';
+import { buildInviteEmail } from '#lib/server/invite-email';
+import { sendEmail } from '#lib/email';
+import { can, type AssignableRole } from '#lib/roles';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const user = locals.user;

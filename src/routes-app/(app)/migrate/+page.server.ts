@@ -5,8 +5,8 @@ import {
 	listOrphanForms,
 	createWorkspace,
 	assignFormsToWorkspace
-} from '$lib/server/workspaces';
-import { can } from '$lib/roles';
+} from '#lib/server/workspaces';
+import { can } from '#lib/roles';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const user = locals.user;

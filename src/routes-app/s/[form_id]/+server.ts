@@ -1,17 +1,17 @@
 import { json, error, redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import db from '$lib/db';
-import { sendToRecipients } from '$lib/email';
-import { sendAutoreply, autoreplyReady, visitorAddress } from '$lib/server/autoreply';
+import db from '#lib/db';
+import { sendToRecipients } from '#lib/email';
+import { sendAutoreply, autoreplyReady, visitorAddress } from '#lib/server/autoreply';
 import {
 	renderEmail,
 	DEFAULT_NOTIFY_SUBJECT,
 	DEFAULT_NOTIFY_BODY,
 	type TemplateContext
-} from '$lib/email-template';
-import { dispatchWebhooks, type Webhook } from '$lib/webhooks';
-import { isOriginAllowed } from '$lib/server/origin';
-import { consumeRateLimit } from '$lib/server/rate-limit';
+} from '#lib/email-template';
+import { dispatchWebhooks, type Webhook } from '#lib/webhooks';
+import { isOriginAllowed } from '#lib/server/origin';
+import { consumeRateLimit } from '#lib/server/rate-limit';
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 

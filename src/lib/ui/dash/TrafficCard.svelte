@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { chart } from '$lib/charts';
-	import { computeDelta, rangeLabel, type Overview, type Series } from '$lib/stats';
+	import { chart } from '#lib/charts';
+	import { computeDelta, rangeLabel, type Overview, type Series } from '#lib/stats';
 	import Icon from '../Icon.svelte';
 
 	// Submissions and blocked requests over time. The two totals sit in the header and

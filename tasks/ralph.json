@@ -13,7 +13,7 @@
         "Create migrations table: CREATE TABLE IF NOT EXISTS migrations (id TEXT PRIMARY KEY, applied_at TEXT NOT NULL)",
         "Migrations are applied in order and tracked to prevent re-running",
         "Call runMigrations() from src/lib/db.ts after database initialization",
-        "Typecheck passes (npm run check)"
+        "Typecheck passes (pnpm run check)"
       ],
       "priority": 1,
       "passes": true,
@@ -29,7 +29,7 @@
         "Migration creates blocked_requests table with columns: id INTEGER PRIMARY KEY AUTOINCREMENT, form_id TEXT NOT NULL, origin TEXT, ip TEXT, user_agent TEXT, data TEXT NOT NULL DEFAULT '{}', reason TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')), FOREIGN KEY (form_id) REFERENCES forms(id) ON DELETE CASCADE",
         "Add index on blocked_requests(form_id)",
         "Update the shared schema definition in src/lib/schema.ts to include both allowed_domains and blocked_requests for fresh installs",
-        "Typecheck passes (npm run check)"
+        "Typecheck passes (pnpm run check)"
       ],
       "priority": 2,
       "passes": true,
@@ -46,7 +46,7 @@
         "Supports domain-only (example.com) - matches any protocol",
         "Supports wildcards (*.example.com) - matches subdomains like foo.example.com",
         "Matching is case-insensitive",
-        "Typecheck passes (npm run check)"
+        "Typecheck passes (pnpm run check)"
       ],
       "priority": 3,
       "passes": true,
@@ -60,7 +60,7 @@
         "Update Form interface in src/routes/app/forms/[id]/+page.server.ts to include allowed_domains: string",
         "Update Form interface in src/routes/s/[form_id]/+server.ts to include allowed_domains: string",
         "Update load function return type in +page.server.ts to include allowedDomains: string[]",
-        "Typecheck passes (npm run check)"
+        "Typecheck passes (pnpm run check)"
       ],
       "priority": 4,
       "passes": true,
@@ -79,7 +79,7 @@
         "If allowed_domains is empty, allow all origins (current behavior)",
         "CORS Access-Control-Allow-Origin header reflects the validated origin (not *) when domains are configured",
         "OPTIONS preflight also validates origin and returns appropriate CORS headers",
-        "Typecheck passes (npm run check)"
+        "Typecheck passes (pnpm run check)"
       ],
       "priority": 5,
       "passes": true,
@@ -96,7 +96,7 @@
         "Normalize domains (trim, lowercase)",
         "Prevent duplicates (return error if domain already exists)",
         "Return allowedDomains: string[] in load function form data",
-        "Typecheck passes (npm run check)"
+        "Typecheck passes (pnpm run check)"
       ],
       "priority": 6,
       "passes": true,
@@ -113,7 +113,7 @@
         "Show validation error messages from server actions",
         "Help text explains: empty list = allow all origins, supports wildcards",
         "Shows examples in help text: example.com, https://example.com, *.example.com",
-        "Typecheck passes (npm run check)",
+        "Typecheck passes (pnpm run check)",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 7,
@@ -131,7 +131,7 @@
         "Show empty state message when no blocked requests exist",
         "Add Clear All button to delete all blocked requests for the form",
         "Add clearBlockedRequests server action that deletes all blocked_requests where form_id matches",
-        "Typecheck passes (npm run check)",
+        "Typecheck passes (pnpm run check)",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 8,

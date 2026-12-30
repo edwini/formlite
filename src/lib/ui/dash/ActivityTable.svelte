@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { parseUtc, reasonLabel, type ActivityItem } from '$lib/stats';
+	import { parseUtc, reasonLabel, type ActivityItem } from '#lib/stats';
 
 	// Latest submissions and blocked requests, newest first.
 	let { items, showForm = true }: { items: ActivityItem[]; showForm?: boolean } = $props();

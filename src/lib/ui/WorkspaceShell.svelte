@@ -11,10 +11,10 @@
 	import { onMount, tick, type Snippet } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { enhance } from '$app/forms';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import Icon from './Icon.svelte';
 	import { workspaceMenu } from './workspace-menu.svelte';
-	import { can, type Role } from '$lib/roles';
+	import { can, type Role } from '#lib/roles';
 
 	// Workspace pages (overview, each form, its integration guide) share this frame:
 	// a full-height sidebar on desktop, a hamburger-opened drawer on phones.
@@ -71,7 +71,7 @@
 			workspaceMenu.open = false;
 			formName = '';
 			createError = '';
-			targetEmail = ($page.data.user as { email?: string } | null)?.email ?? '';
+			targetEmail = (page.data.user as { email?: string } | null)?.email ?? '';
 			newFormDialog.showModal();
 			tick().then(() => nameInput?.focus());
 		}

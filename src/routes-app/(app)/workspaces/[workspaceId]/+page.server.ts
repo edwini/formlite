@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { error, redirect } from '@sveltejs/kit';
-import { getWorkspace, listWorkspaceForms } from '$lib/server/workspaces';
-import { getOverview, parseRange } from '$lib/server/stats';
+import { getWorkspace, listWorkspaceForms } from '#lib/server/workspaces';
+import { getOverview, parseRange } from '#lib/server/stats';
 
 export const load: PageServerLoad = async ({ params, locals, url }) => {
 	const user = locals.user;

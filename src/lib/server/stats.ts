@@ -1,7 +1,7 @@
-import db from '$lib/db';
+import db from '#lib/db';
 import { FORM_ACCESS_SQL, formAccessParams } from './access';
-import type { RangeKey, Overview, ActivityItem, HourBucket } from '$lib/stats';
-import { RANGE_HOURS } from '$lib/stats';
+import type { RangeKey, Overview, ActivityItem, HourBucket } from '#lib/stats';
+import { RANGE_HOURS } from '#lib/stats';
 
 // Which forms an overview covers: everything a user can reach, one workspace, or one form.
 export interface StatsScope {

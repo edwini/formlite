@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { ActionData, PageData } from './$types';
 	import { enhance } from '$app/forms';
-	import { Icon } from '$lib/ui';
-	import WorkspaceShell from '$lib/ui/WorkspaceShell.svelte';
-	import { initials } from '$lib/initials';
-	import { parseUtc } from '$lib/stats';
-	import { ASSIGNABLE_ROLES, ROLE_DESCRIPTIONS, ROLE_LABELS } from '$lib/roles';
+	import { Icon } from '#lib/ui';
+	import WorkspaceShell from '#lib/ui/WorkspaceShell.svelte';
+	import { initials } from '#lib/initials';
+	import { parseUtc } from '#lib/stats';
+	import { ASSIGNABLE_ROLES, ROLE_DESCRIPTIONS, ROLE_LABELS } from '#lib/roles';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 

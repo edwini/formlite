@@ -1,4 +1,4 @@
-import db from '$lib/db';
+import db from '#lib/db';
 
 export function hasUsers(): boolean {
 	const row = db.prepare('SELECT COUNT(*) as count FROM user').get() as

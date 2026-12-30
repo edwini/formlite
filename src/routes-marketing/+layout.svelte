@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '../app.css';
-	import { LandingHeader, Footer } from '$lib/landing';
-	import { site } from '$lib/site';
+	import { LandingHeader, Footer } from '#lib/landing';
+	import { site } from '#lib/site';
 
 	let { children } = $props();
 

@@ -29,7 +29,7 @@
 	import type { Snippet } from 'svelte';
 	import { enhance } from '$app/forms';
 	import Icon from './Icon.svelte';
-	import { parseUtc, reasonLabel } from '$lib/stats';
+	import { parseUtc, reasonLabel } from '#lib/stats';
 
 	// Inbox-style list of submissions (or blocked requests): select, read, delete.
 	let {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { AuthShell, Icon } from '$lib/ui';
+	import { AuthShell, Icon } from '#lib/ui';
 
 	type FieldErrors = {
 		name?: string;

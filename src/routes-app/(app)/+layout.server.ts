@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types';
-import db from '$lib/db';
-import { getSsoConfig } from '$lib/server/sso';
+import db from '#lib/db';
+import { getSsoConfig } from '#lib/server/sso';
 
 // Exposes the signed-in user's name and email to the app shell (top bar, greeting),
 // plus a link to their account at the SSO provider when they have one linked.

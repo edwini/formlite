@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Icon, Mark } from '$lib/ui';
+	import { Icon, Mark } from '#lib/ui';
 
 	type CtaProps = {
 		label: string;

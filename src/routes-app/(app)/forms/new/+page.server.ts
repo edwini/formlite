@@ -1,9 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import db from '$lib/db';
+import db from '#lib/db';
 import { randomUUID } from 'crypto';
-import { listWorkspacesForUser, getWorkspace } from '$lib/server/workspaces';
-import { can } from '$lib/roles';
+import { listWorkspacesForUser, getWorkspace } from '#lib/server/workspaces';
+import { can } from '#lib/roles';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const user = locals.user;

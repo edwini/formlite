@@ -1,4 +1,11 @@
-import { getMailgunConfig, emailEnabled, isDevelopment } from './email-config';
+import nodemailer, { type Transporter } from 'nodemailer';
+import {
+	getMailgunConfig,
+	getSmtpConfig,
+	emailEnabled,
+	isDevelopment,
+	type SmtpConfig
+} from './email-config';
 
 export interface SendEmailResult {
 	success: boolean;
@@ -16,11 +23,11 @@ export interface EmailMessage {
 	text: string;
 	html?: string;
 	replyTo?: string;
-	// Shown as the sender's name. The address always stays MAILGUN_FROM_EMAIL.
+	// Shown as the sender's name. The address always stays MAILGUN_FROM_EMAIL / SMTP_FROM.
 	fromName?: string;
 }
 
-// MAILGUN_FROM_EMAIL can be a bare address or already "Name <address>".
+// MAILGUN_FROM_EMAIL / SMTP_FROM can be a bare address or already "Name <address>".
 export function buildFromHeader(fromEmail: string, fromName?: string): string {
 	const name = fromName?.replace(/["<>\\\r\n]/g, '').trim();
 	if (!name) return fromEmail;
@@ -42,14 +49,69 @@ function logDevEmail(to: string, message: EmailMessage): void {
 	console.log(`  Body: ${bodyPreview}`);
 }
 
+let smtpTransport: Transporter | null = null;
+let smtpTransportKey = '';
+
+function getSmtpTransport(config: SmtpConfig): Transporter {
+	const key = [config.host, config.port, config.secure, config.user ?? '', config.password ?? ''].join(
+		'\0'
+	);
+	if (!smtpTransport || smtpTransportKey !== key) {
+		smtpTransport = nodemailer.createTransport({
+			host: config.host,
+			port: config.port,
+			secure: config.secure,
+			auth: config.user && config.password ? { user: config.user, pass: config.password } : undefined
+		});
+		smtpTransportKey = key;
+	}
+	return smtpTransport;
+}
+
+async function sendViaSmtp(
+	config: SmtpConfig,
+	to: string,
+	message: EmailMessage
+): Promise<SendEmailResult> {
+	try {
+		const info = await getSmtpTransport(config).sendMail({
+			from: buildFromHeader(config.fromEmail, message.fromName),
+			to,
+			subject: message.subject,
+			text: message.text,
+			...(message.html ? { html: message.html } : {}),
+			...(message.replyTo ? { replyTo: message.replyTo } : {})
+		});
+
+		if (info.rejected && info.rejected.length > 0) {
+			return { success: false, error: `SMTP rejected recipient: ${info.rejected.join(', ')}` };
+		}
+
+		return { success: true };
+	} catch (err) {
+		const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+		console.error(`[Email] Failed to send email via SMTP: ${errorMessage}`);
+		return { success: false, error: `Failed to send email via SMTP: ${errorMessage}` };
+	}
+}
+
 export async function sendEmail(to: string, message: EmailMessage): Promise<SendEmailResult> {
+	const smtpConfig = getSmtpConfig();
+	if (smtpConfig) {
+		return sendViaSmtp(smtpConfig, to, message);
+	}
+
 	const mailgunConfig = getMailgunConfig();
 	if (!mailgunConfig) {
 		if (isDevelopment()) {
 			logDevEmail(to, message);
 			return { success: true };
 		}
-		return { success: false, error: 'Email not configured' };
+		return {
+			success: false,
+			error:
+				'Email not configured: set SMTP_HOST/SMTP_FROM (and optionally SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASSWORD) or MAILGUN_API_KEY/MAILGUN_DOMAIN/MAILGUN_FROM_EMAIL'
+		};
 	}
 
 	const formData = new FormData();

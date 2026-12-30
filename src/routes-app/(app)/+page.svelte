@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { ROLE_LABELS } from '$lib/roles';
+	import { ROLE_LABELS } from '#lib/roles';
 	import type { PageData, ActionData } from './$types';
 	import { enhance } from '$app/forms';
 	import { onMount, tick } from 'svelte';
-	import { Icon } from '$lib/ui';
-	import { spark } from '$lib/charts';
+	import { Icon } from '#lib/ui';
+	import { spark } from '#lib/charts';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 

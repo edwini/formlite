@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Icon, type IconName } from '$lib/ui';
+	import { Icon, type IconName } from '#lib/ui';
 	import SectionHead from './SectionHead.svelte';
 
 	type CtaProps = {

@@ -23,7 +23,7 @@ tokens, layouts, the sitemap and redirects live) are in the rest of this file.
 
 ## Formlite project notes
 
-The repo builds two things from one SvelteKit codebase, chosen by `DEPLOY_TARGET` in `svelte.config.js`: the **app** (`src/routes-app/`, adapter-node, SQLite) and the **marketing site** (`src/routes-marketing/`, adapter-static, fully prerendered, no client JS, served by nginx).
+The repo builds two things from one SvelteKit codebase, chosen by `DEPLOY_TARGET` in `vite.config.js`: the **app** (`src/routes-app/`, adapter-node, SQLite) and the **marketing site** (`src/routes-marketing/`, adapter-static, fully prerendered, no client JS, built locally only; Docker builds the app).
 
 Marketing site:
 

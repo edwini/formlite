@@ -2,10 +2,10 @@ import type { Actions, PageServerLoad } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
 import { randomUUID } from 'crypto';
 import { hashPassword } from 'better-auth/crypto';
-import db from '$lib/db';
-import { acceptInvite, findInviteByToken, normalizeEmail, type InviteDetails } from '$lib/server/members';
-import { getSsoConfig, isPasswordLoginEnabled } from '$lib/server/sso';
-import { ROLE_DESCRIPTIONS, ROLE_LABELS } from '$lib/roles';
+import db from '#lib/db';
+import { acceptInvite, findInviteByToken, normalizeEmail, type InviteDetails } from '#lib/server/members';
+import { getSsoConfig, isPasswordLoginEnabled } from '#lib/server/sso';
+import { ROLE_DESCRIPTIONS, ROLE_LABELS } from '#lib/roles';
 
 // Opening an invite link. Four cases:
 // - signed in with the invited email: accept with one click;

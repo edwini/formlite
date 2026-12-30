@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'crypto';
-import db from '$lib/db';
-import { ASSIGNABLE_ROLES, can, type AssignableRole, type Role } from '$lib/roles';
+import db from '#lib/db';
+import { ASSIGNABLE_ROLES, can, type AssignableRole, type Role } from '#lib/roles';
 import { getWorkspaceRole } from './access';
 
 // People in a workspace and pending invites. Permission rules live here, so every page that

@@ -1,7 +1,7 @@
 import type { Actions } from '@sveltejs/kit';
 import { fail, redirect } from '@sveltejs/kit';
-import { hasUsers } from '$lib/server/users';
-import db from '$lib/db';
+import { hasUsers } from '#lib/server/users';
+import db from '#lib/db';
 import { randomBytes, randomUUID, scryptSync } from 'crypto';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

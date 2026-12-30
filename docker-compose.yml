@@ -20,7 +20,7 @@ services:
       # - MAILGUN_DOMAIN=your-domain.mailgun.org
       # - MAILGUN_FROM_EMAIL=noreply@your-domain.com
       # Single sign-on with an OpenID Connect provider (optional, invite only).
-      # Redirect URI to register: <ORIGIN>/api/auth/oauth2/callback/oidc
+      # Redirect URI to register: <ORIGIN>/api/auth/callback/oidc
       # Post-logout redirect URI to register: <ORIGIN>/auth/login
       # - OIDC_ISSUER=https://id.example.com
       # - OIDC_CLIENT_ID=formlite

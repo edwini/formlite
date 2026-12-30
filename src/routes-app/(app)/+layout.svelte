@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { initials } from '$lib/initials';
+	import { initials } from '#lib/initials';
 	import type { LayoutData } from './$types';
-	import { page } from '$app/stores';
-	import { Brand, Icon, ThemeToggle } from '$lib/ui';
-	import { workspaceMenu } from '$lib/ui/workspace-menu.svelte';
+	import { page } from '$app/state';
+	import { Brand, Icon, ThemeToggle } from '#lib/ui';
+	import { workspaceMenu } from '#lib/ui/workspace-menu.svelte';
 
 	let { data, children }: { data: LayoutData; children: import('svelte').Snippet } = $props();
 	let loggingOut = $state(false);
@@ -21,7 +21,7 @@
 
 	// Workspace pages (overview, forms, guide) use the full width with their own sidebar.
 	const wide = $derived(
-		/^\/\(app\)\/(workspaces\/|forms\/\[id\])/.test($page.route.id ?? '')
+		/^\/\(app\)\/(workspaces\/|forms\/\[id\])/.test(page.route.id ?? '')
 	);
 
 	const userInitials = $derived(initials(data.user?.name || data.user?.email));

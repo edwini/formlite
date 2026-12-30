@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- SMTP support for notification, invite and auto-reply emails (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`). When both SMTP and Mailgun are configured, SMTP is used.
+
+### Changed
+
+- Updated dependencies to fix known security advisories. The project now uses SvelteKit 3, Vite 8, TypeScript 6 and Better Auth 1.7, and requires Node 22.17 or newer.
+- Single sign-on: the redirect URI to register at your identity provider is now `<ORIGIN>/api/auth/callback/oidc` (previously `/api/auth/oauth2/callback/oidc`). Update it in your provider when upgrading.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added

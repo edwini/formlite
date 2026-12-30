@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import type { PageMetadata } from '$lib/site';
+	import type { PageMetadata } from '#lib/site';
 
 	export const metadata: PageMetadata = {
 		title: 'Formlite. The form backend you actually own.',
@@ -19,8 +19,8 @@
 		CoreOffer,
 		Team,
 		FinalCta
-	} from '$lib/landing';
-	import { site, absoluteUrl } from '$lib/site';
+	} from '#lib/landing';
+	import { site, absoluteUrl } from '#lib/site';
 
 	const websiteSchema = {
 		'@context': 'https://schema.org',

@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { OIDC_ISSUER, OIDC_CLIENT_ID, OIDC_PROVIDER_NAME, OIDC_CLIENT_SECRET, OIDC_TOKEN_AUTH_METHOD, OIDC_ACCOUNT_URL, PASSWORD_LOGIN } from '$app/env/private';
 
 // Single sign-on through any OpenID Connect provider (Authentik, Keycloak,
 // Pocket ID, Zitadel, ...). Enabled only when issuer and client ID are set.
@@ -31,19 +31,19 @@ function parseHttpUrl(value: string | undefined): string | undefined {
 }
 
 export function getSsoConfig(): SsoConfig | null {
-	const issuer = env.OIDC_ISSUER?.trim().replace(/\/+$/, '');
-	const clientId = env.OIDC_CLIENT_ID?.trim();
+	const issuer = OIDC_ISSUER?.trim().replace(/\/+$/, '');
+	const clientId = OIDC_CLIENT_ID?.trim();
 	if (!issuer || !clientId) return null;
 
 	return {
 		providerId: SSO_PROVIDER_ID,
-		label: env.OIDC_PROVIDER_NAME?.trim() || 'SSO',
+		label: OIDC_PROVIDER_NAME?.trim() || 'SSO',
 		discoveryUrl: `${issuer}/.well-known/openid-configuration`,
 		clientId,
-		clientSecret: env.OIDC_CLIENT_SECRET?.trim() || undefined,
+		clientSecret: OIDC_CLIENT_SECRET?.trim() || undefined,
 		// client_secret_basic is the OIDC default; a few providers want client_secret_post.
-		tokenAuthMethod: env.OIDC_TOKEN_AUTH_METHOD?.trim() === 'client_secret_post' ? 'post' : 'basic',
-		accountUrl: parseHttpUrl(env.OIDC_ACCOUNT_URL)
+		tokenAuthMethod: OIDC_TOKEN_AUTH_METHOD?.trim() === 'client_secret_post' ? 'post' : 'basic',
+		accountUrl: parseHttpUrl(OIDC_ACCOUNT_URL)
 	};
 }
 
@@ -51,7 +51,7 @@ export function getSsoConfig(): SsoConfig | null {
 // configured: without it nobody could log in. To get back in when the provider
 // is down, remove the variable and restart.
 export function isPasswordLoginEnabled(): boolean {
-	const disabled = env.PASSWORD_LOGIN?.trim().toLowerCase() === 'false';
+	const disabled = PASSWORD_LOGIN?.trim().toLowerCase() === 'false';
 	return !(disabled && getSsoConfig());
 }
 

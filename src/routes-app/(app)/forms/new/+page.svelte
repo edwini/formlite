@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageData, ActionData } from './$types';
-	import { Icon } from '$lib/ui';
+	import { Icon } from '#lib/ui';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 

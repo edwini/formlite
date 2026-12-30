@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { authClient } from '$lib/auth-client';
+	import { authClient } from '#lib/auth-client';
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
-	import { AuthShell, Icon } from '$lib/ui';
+	import { page } from '$app/state';
+	import { AuthShell, Icon } from '#lib/ui';
 
 	let { data } = $props();
 
@@ -20,20 +20,20 @@
 
 	// Where to go after logging in: only paths on this site (never another origin, e.g. "//evil.com").
 	const redirectTo = $derived.by(() => {
-		const target = $page.url.searchParams.get('redirect') ?? '';
+		const target = page.url.searchParams.get('redirect') ?? '';
 		return target.startsWith('/') && !target.startsWith('//') && !target.startsWith('/\\') ? target : '/';
 	});
 	// Set after accepting a workspace invite: "password" or "sso", the way the new account logs in.
-	const invited = $derived($page.url.searchParams.get('invited'));
+	const invited = $derived(page.url.searchParams.get('invited'));
 
-	let email = $state($page.url.searchParams.get('email') ?? '');
+	let email = $state(page.url.searchParams.get('email') ?? '');
 	let password = $state('');
 	let error = $state('');
 	let loading = $state(false);
 	let ssoLoading = $state(false);
-	let setupSuccess = $derived($page.url.searchParams.get('setup') === 'success');
+	let setupSuccess = $derived(page.url.searchParams.get('setup') === 'success');
 	let ssoError = $derived.by(() => {
-		const code = $page.url.searchParams.get('error');
+		const code = page.url.searchParams.get('error');
 		if (!code) return '';
 		return SSO_ERRORS[code] ?? 'Single sign-on failed. Please try again.';
 	});
@@ -44,8 +44,8 @@
 		ssoLoading = true;
 
 		try {
-			const result = await authClient.signIn.oauth2({
-				providerId: data.sso.providerId,
+			const result = await authClient.signIn.social({
+				provider: data.sso.providerId,
 				callbackURL: redirectTo,
 				errorCallbackURL: '/auth/login'
 			});

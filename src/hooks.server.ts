@@ -1,9 +1,10 @@
-import { auth } from '$lib/auth';
-import { hasUsers } from '$lib/server/users';
-import { countOrphanForms } from '$lib/server/workspaces';
+import { auth } from '#lib/auth';
+import { hasUsers } from '#lib/server/users';
+import { countOrphanForms } from '#lib/server/workspaces';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { building } from '$app/environment';
-import { redirect, type Handle } from '@sveltejs/kit';
+import { building } from '$app/env';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
 const DEPLOY_TARGET = process.env.DEPLOY_TARGET ?? 'app';
 

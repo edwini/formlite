@@ -1,23 +1,23 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
-	import { Icon } from '$lib/ui';
-	import { can } from '$lib/roles';
-	import WorkspaceShell from '$lib/ui/WorkspaceShell.svelte';
-	import { workspaceMenu } from '$lib/ui/workspace-menu.svelte';
-	import OverviewPanel from '$lib/ui/dash/OverviewPanel.svelte';
-	import RangeSelect from '$lib/ui/dash/RangeSelect.svelte';
+	import { page } from '$app/state';
+	import { Icon } from '#lib/ui';
+	import { can } from '#lib/roles';
+	import WorkspaceShell from '#lib/ui/WorkspaceShell.svelte';
+	import { workspaceMenu } from '#lib/ui/workspace-menu.svelte';
+	import OverviewPanel from '#lib/ui/dash/OverviewPanel.svelte';
+	import RangeSelect from '#lib/ui/dash/RangeSelect.svelte';
 
 	let { data }: { data: PageData } = $props();
 
 	const filteredForm = $derived(data.forms.find((f) => f.id === data.formFilter) ?? null);
 
 	function filterBy(formId: string) {
-		const url = new URL($page.url);
+		const url = new URL(page.url.href);
 		if (formId) url.searchParams.set('form', formId);
 		else url.searchParams.delete('form');
-		goto(url, { noScroll: true, keepFocus: true, replaceState: true });
+		goto(url, { reset: false, replace: true });
 	}
 </script>
 
